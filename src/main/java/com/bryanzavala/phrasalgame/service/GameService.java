@@ -14,11 +14,11 @@ import java.util.*;
 @Service
 public class GameService {
      /*
-    * // 1. buscar la partida (si no existe → 404)     ← esto ya lo tienes
-// 2. si las dos cartas son el mismo id → ...    ← nuevo
-// 3. si la primera carta no está en la partida → ...  ← nuevo
-// 4. si la segunda carta no está en la partida → ...  ← nuevo
-// 5. (Fase 3) comparar                           ← luego
+    * // 1. buscar la partida (si no existe → 404)
+// 2. si las dos cartas son el mismo id
+// 3. si la primera carta no está en la partida
+// 4. si la segunda carta no está en la partida
+// 5. (Fase 3) compara
 * */
 
     //declaramos un campo cuyo tipo es la interfaz del repositorio, para poder acceder a los datos de la base de datos.
@@ -81,7 +81,11 @@ public class GameService {
             throw new InvalidMoveException("Jugada inválida");
         }
 
-        return true; // provisional, la Fase 3 lo sustituye por la comparación real
+        // 5. obtener el verbId de cada carta
+        Long idA = cards.get(firstCardId);
+        Long idB = cards.get(secondCardId);
+        // 6. devolver si son iguales
+        return idA.equals(idB);
     }
     }
 
