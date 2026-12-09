@@ -26,5 +26,12 @@ public class GlobalExceptionHandler {
         problem.setTitle("Error de validación");
         return problem;
     }
+    @ExceptionHandler(InvalidMoveException.class)
+    public ProblemDetail handleInvalidMoveException(InvalidMoveException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
+        problem.setTitle("Movimiento inválido");
+        return problem;
+    }
+
 
 }

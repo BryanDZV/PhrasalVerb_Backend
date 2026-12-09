@@ -3,6 +3,7 @@ package com.bryanzavala.phrasalgame.service;
 import com.bryanzavala.phrasalgame.exception.GameNotFoundException;
 import com.bryanzavala.phrasalgame.dto.CardDto;
 import com.bryanzavala.phrasalgame.dto.GameDto;
+import com.bryanzavala.phrasalgame.exception.InvalidMoveException;
 import com.bryanzavala.phrasalgame.model.GameMode;
 import com.bryanzavala.phrasalgame.model.PhrasalVerb;
 import com.bryanzavala.phrasalgame.repository.PhrasalVerbRepository;
@@ -12,6 +13,13 @@ import java.util.*;
 
 @Service
 public class GameService {
+     /*
+    * // 1. buscar la partida (si no existe → 404)     ← esto ya lo tienes
+// 2. si las dos cartas son el mismo id → ...    ← nuevo
+// 3. si la primera carta no está en la partida → ...  ← nuevo
+// 4. si la segunda carta no está en la partida → ...  ← nuevo
+// 5. (Fase 3) comparar                           ← luego
+* */
 
     //declaramos un campo cuyo tipo es la interfaz del repositorio, para poder acceder a los datos de la base de datos.
     private final PhrasalVerbRepository repo;
@@ -60,9 +68,22 @@ public class GameService {
 
     }
     public boolean validateMove(String gameId,String firstCardId,String secondCardId) {
-        //obtenemos el juego por el id
-        Optional<Map<String,Long>> game = Optional.of(gameStore.find(gameId).orElseThrow(() -> new GameNotFoundException(gameId)));
-        return true;
+        // 1. buscar la partida: si no existe, lanzar GameNotFoundException
+        Map<String, Long> cards = gameStore.find(gameId).orElseThrow(() -> new GameNotFoundException(gameId));
+
+        // 2. mismo id dos veces → jugada inválida
+        if (firstCardId.equals(secondCardId)) {
+            throw new InvalidMoveException("No se puede seleccionar la misma carta dos veces");
+        }
+
+        // 3. alguna de las dos cartas no está en la partida → jugada inválida
+        if (!cards.containsKey(firstCardId) || !cards.containsKey(secondCardId)) {
+            throw new InvalidMoveException("Jugada inválida");
+        }
+
+        return true; // provisional, la Fase 3 lo sustituye por la comparación real
     }
     }
+
+
 
