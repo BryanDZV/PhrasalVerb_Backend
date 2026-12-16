@@ -2,7 +2,7 @@
 
 API REST que alimenta un juego web de emparejamiento de cartas para aprender phrasal verbs en inglés (nivel B2). Está pensada para 4 modos de juego (opuestos, sinónimos, traducción y huecos); hoy está implementado el modo de **traducción**.
 
-> **Estado:** en desarrollo. Backend con modelo de datos, creación de partidas, API de cartas, CORS para el frontend y validación de jugadas. Pendiente: resto de modos de juego. El frontend está en un repositorio aparte: [phrasal-verbs-frontend](https://github.com/BryanDZV/phrasal-verbs-frontend).
+> **Estado:** en desarrollo. Backend con modelo de datos, creación de partidas, API de cartas, CORS para el frontend y validación de jugadas. Pendiente: resto de modos de juego. El frontend está en un repositorio aparte: [phrasal-verbs-frontend](https://github.com/BryanDZV/PhrasalVerb_FrontEnd).
 
 ## 🛠️ Stack
 
